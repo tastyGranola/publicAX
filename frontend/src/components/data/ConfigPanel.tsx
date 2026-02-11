@@ -22,7 +22,7 @@ const ConfigPanel = ({
   const [nullThreshold, setNullThreshold] = useState(50);
   const [selectedGroups, setSelectedGroups] = useState<string[]>([]);
   const [splitType, setSplitType] = useState<'random' | 'temporal'>('random');
-  const [splitRatio, setSplitRatio] = useState(0.8);
+  const [splitRatio, setSplitRatio] = useState(0.2);
   const [randomSeed, setRandomSeed] = useState(42);
 
   // Initialize target column if dia_04z1 exists
@@ -194,11 +194,11 @@ const ConfigPanel = ({
         {splitType === 'random' && (
           <div className="space-y-2 pl-6">
             <div className="flex items-center gap-4">
-              <label className="text-sm text-slate-600">Train Ratio:</label>
+              <label className="text-sm text-slate-600">Test Ratio:</label>
               <input
                 type="number"
-                min="0.5"
-                max="0.9"
+                min="0.1"
+                max="0.5"
                 step="0.05"
                 value={splitRatio}
                 onChange={(e) => setSplitRatio(Number(e.target.value))}
