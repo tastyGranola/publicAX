@@ -58,7 +58,7 @@ Recent decisions affecting current work:
 
 ### Pending Todos
 
-None yet.
+1. **Show target distribution per train/test split** (ui) — after split config, show train vs test target distributions separately
 
 ### Blockers/Concerns
 
