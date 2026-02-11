@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2025-02-11)
 ## Current Position
 
 Phase: 1 of 7 (Foundation & Infrastructure)
-Plan: 2 of 4 in phase (01-01, 01-02 complete)
+Plan: 3 of 4 in phase (01-01, 01-02, 01-03 complete)
 Status: In progress
-Last activity: 2026-02-11 — Completed 01-01-PLAN.md (Backend foundation)
+Last activity: 2026-02-11 — Completed 01-03-PLAN.md (MLflow integration)
 
-Progress: [██░░░░░░░░] 2 of 24 plans complete (8%)
+Progress: [███░░░░░░░] 3 of 24 plans complete (12%)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 7 min
-- Total execution time: 0.23 hours
+- Total plans completed: 3
+- Average duration: 6 min
+- Total execution time: 0.32 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation-infrastructure | 2/4 | 14 min | 7 min |
+| 01-foundation-infrastructure | 3/4 | 19 min | 6 min |
 
 **Recent Trend:**
-- Last 5 plans: 10min (01-01), 3min (01-02)
-- Trend: Backend tasks take longer than frontend scaffolding
+- Last 5 plans: 10min (01-01), 3min (01-02), 5min (01-03)
+- Trend: Steady velocity, averaging 6 minutes per plan
 
 *Updated after each plan completion*
 
@@ -51,6 +51,10 @@ Recent decisions affecting current work:
 - **01-01**: Module-level singleton for DataService (shared cache), threadpool execution for pandas ops, category dtypes for memory optimization
 - **01-02**: Vite proxy /api -> localhost:8000 for CORS-free dev, TanStack Query 5-min staleTime for infrequent data changes
 - **01-02**: Type-only imports for verbatimModuleSyntax compliance, dark slate-800 sidebar for professional appearance
+- **01-03**: Tags for metadata (dataset_hash, years, etc.) vs params for hyperparameters in MLflow - best practice separation
+- **01-03**: WAL mode on SQLite for better concurrent access (Pitfall 2 mitigation)
+- **01-03**: Log library versions (pandas, sklearn, numpy, python) for reproducibility (Pitfall 6 mitigation)
+- **01-03**: Experiment naming: AX-{dataset_id[:8]} for short, unique identifiers
 
 ### Pending Todos
 
@@ -66,9 +70,9 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-11
-Stopped at: Completed 01-01-PLAN.md (Backend foundation)
+Stopped at: Completed 01-03-PLAN.md (MLflow integration)
 Resume file: None
 
 ---
 *State initialized: 2026-02-11*
-*Last updated: 2026-02-11 after completing plan 01-01*
+*Last updated: 2026-02-11 after completing plan 01-03*

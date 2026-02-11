@@ -35,9 +35,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 4 plans
 
 Plans:
-- [x] 01-01-PLAN.md -- Backend foundation: FastAPI skeleton, DataService, data API endpoints (5min)
+- [x] 01-01-PLAN.md -- Backend foundation: FastAPI skeleton, DataService, data API endpoints (10min)
 - [x] 01-02-PLAN.md -- Frontend foundation: React + Vite + TailwindCSS, routing, layout, API client (3min)
-- [ ] 01-03-PLAN.md -- MLflow integration: experiment tracking, dataset hash, background tasks
+- [x] 01-03-PLAN.md -- MLflow integration: experiment tracking, dataset hash, background tasks (5min)
 - [ ] 01-04-PLAN.md -- Data configuration UI: year selection, config panel, dataset summary, integration
 
 ### Phase 2: Exploratory Data Analysis
