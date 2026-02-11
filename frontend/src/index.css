@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 font-sans antialiased;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+}
