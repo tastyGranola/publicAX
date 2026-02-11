@@ -23,10 +23,12 @@ export interface DataLoadResponse {
   year_distribution: Record<number, number>;
   column_names: string[];
   dtype_summary: Record<string, number>;
+  experiment_id?: string;
 }
 
 export interface DataConfigResponse {
   dataset_id: string;
+  dataset_hash: string;
   target_column: string;
   null_threshold: number;
   columns_before: number;
@@ -36,6 +38,9 @@ export interface DataConfigResponse {
   feature_count: number;
   split_type: string;
   split_info: Record<string, any>;
+  rows: number;
+  columns: number;
+  mlflow_run_id?: string;
 }
 
 export interface DataSummaryResponse {
@@ -48,4 +53,6 @@ export interface DataSummaryResponse {
   null_summary: Record<string, number>;
   feature_groups: Record<string, number>;
   split_configured: boolean;
+  experiment_id?: string;
+  config_run_id?: string;
 }
