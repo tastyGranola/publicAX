@@ -32,10 +32,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. User can configure target variable, NULL threshold, feature groups, and train/test split from the UI
   4. MLflow tracks experiments with SQLite backend and stores dataset hash + configuration for reproducibility
   5. FastAPI backend handles full dataset operations without blocking and returns responses within 5 seconds
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] 01-01: [Plan during planning phase]
+- [ ] 01-01-PLAN.md -- Backend foundation: FastAPI skeleton, DataService, data API endpoints
+- [ ] 01-02-PLAN.md -- Frontend foundation: React + Vite + TailwindCSS, routing, layout, API client
+- [ ] 01-03-PLAN.md -- MLflow integration: experiment tracking, dataset hash, background tasks
+- [ ] 01-04-PLAN.md -- Data configuration UI: year selection, config panel, dataset summary, integration
 
 ### Phase 2: Exploratory Data Analysis
 **Goal**: Enable interactive EDA with domain-specific visualizations for health survey data
@@ -134,7 +137,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Infrastructure | 0/? | Not started | - |
+| 1. Foundation & Infrastructure | 0/4 | Planned | - |
 | 2. Exploratory Data Analysis | 0/? | Not started | - |
 | 3. Preprocessing Pipeline | 0/? | Not started | - |
 | 4. Basic Training Pipeline | 0/? | Not started | - |
@@ -144,4 +147,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 ---
 *Roadmap created: 2026-02-11*
-*Last updated: 2026-02-11 after initial creation*
+*Last updated: 2026-02-11 after Phase 1 planning (4 plans in 3 waves)*
