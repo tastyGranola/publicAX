@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import logging
 
-from app.config import Settings
+from app.dependencies import settings
 from app.api import data
 
 # Configure logging
@@ -13,9 +13,6 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
-
-# Load settings
-settings = Settings()
 
 # Create FastAPI app
 app = FastAPI(
