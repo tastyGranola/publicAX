@@ -10,9 +10,9 @@ See: .planning/PROJECT.md (updated 2025-02-11)
 ## Current Position
 
 Phase: 1 of 7 (Foundation & Infrastructure)
-Plan: 2 of 4 in phase (01-02 complete)
+Plan: 2 of 4 in phase (01-01, 01-02 complete)
 Status: In progress
-Last activity: 2026-02-11 — Completed 01-02-PLAN.md (Frontend foundation)
+Last activity: 2026-02-11 — Completed 01-01-PLAN.md (Backend foundation)
 
 Progress: [██░░░░░░░░] 2 of 24 plans complete (8%)
 
@@ -20,18 +20,18 @@ Progress: [██░░░░░░░░] 2 of 24 plans complete (8%)
 
 **Velocity:**
 - Total plans completed: 2
-- Average duration: 4 min
-- Total execution time: 0.13 hours
+- Average duration: 7 min
+- Total execution time: 0.23 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation-infrastructure | 2/4 | 8 min | 4 min |
+| 01-foundation-infrastructure | 2/4 | 14 min | 7 min |
 
 **Recent Trend:**
-- Last 5 plans: 5min (01-01), 3min (01-02)
-- Trend: Fast execution on foundation tasks
+- Last 5 plans: 10min (01-01), 3min (01-02)
+- Trend: Backend tasks take longer than frontend scaffolding
 
 *Updated after each plan completion*
 
@@ -48,6 +48,7 @@ Recent decisions affecting current work:
 - Tree-based models only (v1): Best performers on tabular data; covers XGBoost, LightGBM, RF, CatBoost
 - WebSocket for training progress: Long-running Optuna trials need real-time feedback; polling too slow
 - NULL threshold → feature groups (two-stage filtering): First filter high-null columns, then user picks feature groups
+- **01-01**: Module-level singleton for DataService (shared cache), threadpool execution for pandas ops, category dtypes for memory optimization
 - **01-02**: Vite proxy /api -> localhost:8000 for CORS-free dev, TanStack Query 5-min staleTime for infrequent data changes
 - **01-02**: Type-only imports for verbatimModuleSyntax compliance, dark slate-800 sidebar for professional appearance
 
@@ -65,9 +66,9 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-11
-Stopped at: Completed 01-02-PLAN.md (Frontend foundation)
+Stopped at: Completed 01-01-PLAN.md (Backend foundation)
 Resume file: None
 
 ---
 *State initialized: 2026-02-11*
-*Last updated: 2026-02-11 after completing plan 01-02*
+*Last updated: 2026-02-11 after completing plan 01-01*
