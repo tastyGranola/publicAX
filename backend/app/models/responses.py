@@ -14,12 +14,14 @@ class DataLoadResponse(BaseModel):
     year_distribution: Dict[int, int] = Field(..., description="Row count per year")
     column_names: List[str] = Field(..., description="List of column names")
     dtype_summary: Dict[str, int] = Field(..., description="Count of columns by dtype (int, float, object)")
+    experiment_id: Optional[str] = Field(None, description="MLflow experiment ID")
 
 
 class DataConfigResponse(BaseModel):
     """Response model for dataset configuration"""
 
     dataset_id: str = Field(..., description="Dataset identifier")
+    dataset_hash: str = Field(..., description="SHA256 hash of dataset configuration")
     target_column: str = Field(..., description="Selected target column")
     null_threshold: float = Field(..., description="Applied null threshold")
     columns_before: int = Field(..., description="Column count before filtering")
@@ -29,6 +31,9 @@ class DataConfigResponse(BaseModel):
     feature_count: int = Field(..., description="Final feature count (excluding target)")
     split_type: str = Field(..., description="Train/test split type")
     split_info: Dict[str, Any] = Field(..., description="Split configuration details")
+    rows: int = Field(..., description="Number of rows in configured dataset")
+    columns: int = Field(..., description="Number of columns in configured dataset")
+    mlflow_run_id: Optional[str] = Field(None, description="MLflow run ID for dataset configuration")
 
 
 class DataSummaryResponse(BaseModel):
@@ -43,6 +48,8 @@ class DataSummaryResponse(BaseModel):
     null_summary: Dict[str, float] = Field(..., description="Top 20 columns with highest null percentage")
     feature_groups: Dict[str, int] = Field(..., description="Feature group prefix counts")
     split_configured: bool = Field(..., description="Whether split has been configured")
+    experiment_id: Optional[str] = Field(None, description="MLflow experiment ID")
+    config_run_id: Optional[str] = Field(None, description="MLflow run ID for configuration")
 
 
 class ErrorResponse(BaseModel):

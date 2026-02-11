@@ -26,6 +26,8 @@ class DatasetState:
     split_config: dict
     dataset_hash: str
     created_at: datetime
+    experiment_id: Optional[str] = None
+    config_run_id: Optional[str] = None
 
 
 class DataService:
@@ -222,6 +224,7 @@ class DataService:
 
         return {
             "dataset_id": dataset_id,
+            "dataset_hash": state.dataset_hash,
             "target_column": target_column,
             "null_threshold": null_threshold,
             "columns_before": columns_before,
@@ -230,7 +233,9 @@ class DataService:
             "selected_feature_groups": feature_groups,
             "feature_count": feature_count,
             "split_type": split_type,
-            "split_info": split_config
+            "split_info": split_config,
+            "rows": len(df),
+            "columns": columns_after
         }
 
     def get_summary(self, dataset_id: str) -> Dict[str, Any]:
@@ -282,7 +287,9 @@ class DataService:
             "year_distribution": year_dist,
             "null_summary": null_summary,
             "feature_groups": feature_groups,
-            "split_configured": split_configured
+            "split_configured": split_configured,
+            "experiment_id": state.experiment_id,
+            "config_run_id": state.config_run_id
         }
 
     def get_dataset(self, dataset_id: str) -> pd.DataFrame:
