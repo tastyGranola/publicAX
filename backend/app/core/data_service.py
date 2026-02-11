@@ -57,8 +57,8 @@ class DataService:
 
         logger.info(f"Loading CSV from {self._data_path}")
 
-        # Load CSV
-        df = pd.read_csv(self._data_path, low_memory=False)
+        # Load CSV with PyArrow engine for faster I/O
+        df = pd.read_csv(self._data_path, engine='pyarrow')
 
         # Log initial memory usage
         mem_usage_before = df.memory_usage(deep=True).sum() / 1024**2
