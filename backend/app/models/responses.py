@@ -48,6 +48,9 @@ class DataSummaryResponse(BaseModel):
     null_summary: Dict[str, float] = Field(..., description="Top 20 columns with highest null percentage")
     feature_groups: Dict[str, int] = Field(..., description="Feature group prefix counts")
     split_configured: bool = Field(..., description="Whether split has been configured")
+    target_distribution_train: Optional[Dict[str, int]] = Field(None, description="Target distribution in training set")
+    target_distribution_test: Optional[Dict[str, int]] = Field(None, description="Target distribution in test set")
+    split_info: Optional[Dict[str, Any]] = Field(None, description="Split metadata (type, train_rows, test_rows)")
     experiment_id: Optional[str] = Field(None, description="MLflow experiment ID")
     config_run_id: Optional[str] = Field(None, description="MLflow run ID for configuration")
 

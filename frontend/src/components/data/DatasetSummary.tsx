@@ -1,5 +1,82 @@
 import type { DataSummaryResponse } from '../../types/api';
 
+interface TargetDistributionPanelProps {
+  title: string;
+  distribution: Record<string, number>;
+  colorClass: string;
+  borderClass: string;
+  bgClass: string;
+}
+
+const TargetDistributionPanel = ({
+  title,
+  distribution,
+  colorClass,
+  borderClass,
+  bgClass,
+}: TargetDistributionPanelProps) => {
+  const entries = Object.entries(distribution);
+  const total = entries.reduce((sum, [, count]) => sum + count, 0);
+
+  return (
+    <div className={`rounded-lg border ${borderClass} ${bgClass} p-3 space-y-2`}>
+      <p className="text-xs font-semibold text-slate-600">{title}</p>
+      {entries.map(([value, count]) => {
+        const pct = ((count / total) * 100).toFixed(1);
+        return (
+          <div key={value} className="flex items-center gap-2">
+            <span className="text-xs text-slate-600 w-12">{value}:</span>
+            <div className="flex-1 bg-white/60 rounded-full h-5 relative overflow-hidden">
+              <div className={`${colorClass} h-full transition-all`} style={{ width: `${pct}%` }} />
+              <span className="absolute inset-0 flex items-center justify-center text-[10px] font-medium text-slate-700">
+                {count.toLocaleString()} ({pct}%)
+              </span>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+const ImbalanceWarning = ({
+  trainDist,
+  testDist,
+}: {
+  trainDist: Record<string, number>;
+  testDist: Record<string, number>;
+}) => {
+  const trainTotal = Object.values(trainDist).reduce((s, v) => s + v, 0);
+  const testTotal = Object.values(testDist).reduce((s, v) => s + v, 0);
+
+  // Compute majority class ratio for train and test
+  const allKeys = [...new Set([...Object.keys(trainDist), ...Object.keys(testDist)])];
+  let maxDrift = 0;
+  let driftLabel = '';
+
+  for (const key of allKeys) {
+    const trainPct = ((trainDist[key] ?? 0) / trainTotal) * 100;
+    const testPct = ((testDist[key] ?? 0) / testTotal) * 100;
+    const drift = Math.abs(trainPct - testPct);
+    if (drift > maxDrift) {
+      maxDrift = drift;
+      driftLabel = key;
+    }
+  }
+
+  if (maxDrift < 3) return null;
+
+  const severity = maxDrift >= 10 ? 'text-red-700 bg-red-50 border-red-200' : 'text-amber-700 bg-amber-50 border-amber-200';
+
+  return (
+    <div className={`rounded-lg border p-3 text-xs ${severity}`}>
+      <span className="font-semibold">Distribution drift detected:</span> Class "{driftLabel}" differs by{' '}
+      {maxDrift.toFixed(1)}pp between train and test.{' '}
+      {maxDrift >= 10 ? 'Consider stratified splitting.' : 'Minor — likely acceptable.'}
+    </div>
+  );
+};
+
 interface DatasetSummaryProps {
   summary: DataSummaryResponse;
   isLoading?: boolean;
@@ -115,27 +192,69 @@ const DatasetSummary = ({ summary, isLoading }: DatasetSummaryProps) => {
       </div>
 
       {/* Target Distribution */}
-      <div className="space-y-2">
+      <div className="space-y-3">
         <h3 className="text-sm font-semibold text-slate-700">Target Distribution</h3>
-        <div className="space-y-2">
-          {targetEntries.map(([value, count]) => {
-            const percentage = ((count / totalTarget) * 100).toFixed(1);
-            return (
-              <div key={value} className="flex items-center gap-3">
-                <span className="text-sm text-slate-600 w-20">{value}:</span>
-                <div className="flex-1 bg-slate-100 rounded-full h-6 relative overflow-hidden">
-                  <div
-                    className="bg-blue-500 h-full transition-all"
-                    style={{ width: `${percentage}%` }}
-                  ></div>
-                  <span className="absolute inset-0 flex items-center justify-center text-xs font-medium text-slate-700">
-                    {count.toLocaleString()} ({percentage}%)
-                  </span>
+
+        {summary.target_distribution_train && summary.target_distribution_test && summary.split_info ? (
+          <>
+            {/* Split info header */}
+            <div className="flex items-center gap-2 text-xs text-slate-500">
+              <span className="px-2 py-0.5 bg-slate-100 rounded">
+                {summary.split_info.split_type === 'temporal' ? 'Temporal' : 'Random'} split
+              </span>
+              <span>Train: {summary.split_info.train_rows.toLocaleString()} rows</span>
+              <span>|</span>
+              <span>Test: {summary.split_info.test_rows.toLocaleString()} rows</span>
+            </div>
+
+            {/* Side-by-side train/test distributions */}
+            <div className="grid grid-cols-2 gap-4">
+              {/* Train distribution */}
+              <TargetDistributionPanel
+                title="Train"
+                distribution={summary.target_distribution_train}
+                colorClass="bg-blue-500"
+                borderClass="border-blue-200"
+                bgClass="bg-blue-50"
+              />
+              {/* Test distribution */}
+              <TargetDistributionPanel
+                title="Test"
+                distribution={summary.target_distribution_test}
+                colorClass="bg-emerald-500"
+                borderClass="border-emerald-200"
+                bgClass="bg-emerald-50"
+              />
+            </div>
+
+            {/* Imbalance warning */}
+            <ImbalanceWarning
+              trainDist={summary.target_distribution_train}
+              testDist={summary.target_distribution_test}
+            />
+          </>
+        ) : (
+          /* Fallback: overall distribution when split not configured */
+          <div className="space-y-2">
+            {targetEntries.map(([value, count]) => {
+              const percentage = ((count / totalTarget) * 100).toFixed(1);
+              return (
+                <div key={value} className="flex items-center gap-3">
+                  <span className="text-sm text-slate-600 w-20">{value}:</span>
+                  <div className="flex-1 bg-slate-100 rounded-full h-6 relative overflow-hidden">
+                    <div
+                      className="bg-blue-500 h-full transition-all"
+                      style={{ width: `${percentage}%` }}
+                    ></div>
+                    <span className="absolute inset-0 flex items-center justify-center text-xs font-medium text-slate-700">
+                      {count.toLocaleString()} ({percentage}%)
+                    </span>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Year Distribution */}

@@ -5,7 +5,7 @@ import logging
 import uuid
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Dict, List, Optional, Any
+from typing import Dict, List, Optional, Any, Tuple
 
 import pandas as pd
 
@@ -238,6 +238,34 @@ class DataService:
             "columns": columns_after
         }
 
+    def _apply_split(self, state: DatasetState) -> Optional[Tuple[pd.DataFrame, pd.DataFrame]]:
+        """
+        Apply train/test split based on configured split_type and split_config.
+
+        Returns:
+            Tuple of (train_df, test_df) or None if split not configured
+        """
+        if not state.split_type or not state.target_column:
+            return None
+
+        df = state.df
+
+        if state.split_type == "temporal":
+            train_years = state.split_config.get("temporal_train_years")
+            test_years = state.split_config.get("temporal_test_years")
+            if not train_years or not test_years:
+                return None
+            train_df = df[df['examin_year'].isin(train_years)]
+            test_df = df[df['examin_year'].isin(test_years)]
+        else:
+            # Random split
+            ratio = state.split_config.get("ratio", 0.2)
+            seed = state.split_config.get("seed", 42)
+            test_df = df.sample(frac=ratio, random_state=seed)
+            train_df = df.drop(test_df.index)
+
+        return train_df, test_df
+
     def get_summary(self, dataset_id: str) -> Dict[str, Any]:
         """
         Get comprehensive summary of dataset.
@@ -278,6 +306,27 @@ class DataService:
         # Split configured
         split_configured = bool(state.split_type)
 
+        # Split-level target distribution
+        target_dist_train: Optional[Dict[str, int]] = None
+        target_dist_test: Optional[Dict[str, int]] = None
+        split_info: Optional[Dict[str, Any]] = None
+
+        split_result = self._apply_split(state)
+        if split_result is not None and state.target_column:
+            train_df, test_df = split_result
+
+            train_vc = train_df[state.target_column].value_counts().to_dict()
+            target_dist_train = {str(k): int(v) for k, v in train_vc.items()}
+
+            test_vc = test_df[state.target_column].value_counts().to_dict()
+            target_dist_test = {str(k): int(v) for k, v in test_vc.items()}
+
+            split_info = {
+                "split_type": state.split_type,
+                "train_rows": len(train_df),
+                "test_rows": len(test_df),
+            }
+
         return {
             "dataset_id": dataset_id,
             "rows": len(df),
@@ -288,6 +337,9 @@ class DataService:
             "null_summary": null_summary,
             "feature_groups": feature_groups,
             "split_configured": split_configured,
+            "target_distribution_train": target_dist_train,
+            "target_distribution_test": target_dist_test,
+            "split_info": split_info,
             "experiment_id": state.experiment_id,
             "config_run_id": state.config_run_id
         }

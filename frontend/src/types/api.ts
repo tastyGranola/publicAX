@@ -43,6 +43,12 @@ export interface DataConfigResponse {
   mlflow_run_id?: string;
 }
 
+export interface SplitInfo {
+  split_type: string;
+  train_rows: number;
+  test_rows: number;
+}
+
 export interface DataSummaryResponse {
   dataset_id: string;
   rows: number;
@@ -53,6 +59,9 @@ export interface DataSummaryResponse {
   null_summary: Record<string, number>;
   feature_groups: Record<string, number>;
   split_configured: boolean;
+  target_distribution_train?: Record<string, number>;
+  target_distribution_test?: Record<string, number>;
+  split_info?: SplitInfo;
   experiment_id?: string;
   config_run_id?: string;
 }
