@@ -10,29 +10,29 @@ See: .planning/PROJECT.md (updated 2025-02-11)
 ## Current Position
 
 Phase: 2 of 7 (Exploratory Data Analysis)
-Plan: 1 of 5 in phase (02-01 complete)
-Status: Phase 2 started - backend EDA service complete
-Last activity: 2026-02-12 — Completed 02-01-PLAN.md (Backend EDA Service)
+Plan: 2 of 5 in phase (02-01, 02-02 complete)
+Status: Phase 2 in progress - frontend EDA interface complete
+Last activity: 2026-02-12 — Completed 02-02-PLAN.md (Frontend EDA Interface)
 
-Progress: [█████░░░░░] 5 of 24 plans complete (21%)
+Progress: [██████░░░░] 6 of 24 plans complete (25%)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
-- Average duration: 9 min
-- Total execution time: 0.72 hours
+- Total plans completed: 6
+- Average duration: 8 min
+- Total execution time: 0.95 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation-infrastructure | 4/4 | 37 min | 9 min |
-| 02-exploratory-data-analysis | 1/5 | 6 min | 6 min |
+| 02-exploratory-data-analysis | 2/5 | 9 min | 5 min |
 
 **Recent Trend:**
-- Last 5 plans: 3min (01-02), 5min (01-03), 18min (01-04), 6min (02-01)
-- Trend: Phase 2 started, 6min for backend EDA service
+- Last 5 plans: 5min (01-03), 18min (01-04), 6min (02-01), 3min (02-02)
+- Trend: Phase 2 frontend EDA showing fast iteration
 
 *Updated after each plan completion*
 
@@ -66,6 +66,11 @@ Recent decisions affecting current work:
 - **02-01**: No-cache headers on all image endpoints to prevent stale PNG display
 - **02-01**: DataService.get_state() method added to expose dataset configuration state
 - **02-01**: Settings extra='ignore' to allow unused environment variables
+- **02-02**: TanStack Query hooks use queryKey arrays with ALL parameters for proper cache invalidation
+- **02-02**: Blob URLs cleaned up in useEffect return to prevent memory leaks
+- **02-02**: Tabbed interface uses simple state-based rendering (avoided headlessui dependency)
+- **02-02**: Class imbalance ratio with color-coded severity (green <1.5, amber <3, red >=3)
+- **02-02**: Only active tab content rendered to avoid unnecessary API calls
 
 ### Pending Todos
 
@@ -81,9 +86,9 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-02-12
-Stopped at: Completed 02-01-PLAN.md (Backend EDA Service) — Phase 2 started
+Stopped at: Completed 02-02-PLAN.md (Frontend EDA Interface)
 Resume file: None
 
 ---
 *State initialized: 2026-02-11*
-*Last updated: 2026-02-12 after completing plan 02-01 (Backend EDA Service)*
+*Last updated: 2026-02-12 after completing plan 02-02 (Frontend EDA Interface)*
