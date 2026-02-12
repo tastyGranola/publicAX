@@ -64,7 +64,6 @@ Recent decisions affecting current work:
 
 1. **Feature group distribution plots with pagination** (ui) — click feature group to see distribution plots for each feature, 20 per page with pagination
 2. **Missingno null visualization with yearly breakdown** (ui) — replace simple null bars with missingno matrix/bar/heatmap plots, add Overall vs per-year toggle
-3. **Redesign feature group selector with multi-column layout and per-variable selection** (ui) — remove depth1 headings, use multi-column grid for depth2 groups, expand to show/select individual variables
 
 ### Blockers/Concerns
 
