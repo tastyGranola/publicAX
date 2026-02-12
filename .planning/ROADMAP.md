@@ -12,7 +12,7 @@ This roadmap takes the AX Health ML Platform from zero to a production-ready exp
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation & Infrastructure** - Project scaffolding, data pipeline, MLflow initialization
+- [x] **Phase 1: Foundation & Infrastructure** - Project scaffolding, data pipeline, MLflow initialization
 - [ ] **Phase 2: Exploratory Data Analysis** - Interactive EDA dashboard with domain-specific visualizations
 - [ ] **Phase 3: Preprocessing Pipeline** - Imputation, encoding, reproducibility tracking
 - [ ] **Phase 4: Basic Training Pipeline** - Tree models with fixed hyperparameters and MLflow integration
@@ -38,7 +38,7 @@ Plans:
 - [x] 01-01-PLAN.md -- Backend foundation: FastAPI skeleton, DataService, data API endpoints (10min)
 - [x] 01-02-PLAN.md -- Frontend foundation: React + Vite + TailwindCSS, routing, layout, API client (3min)
 - [x] 01-03-PLAN.md -- MLflow integration: experiment tracking, dataset hash, background tasks (5min)
-- [ ] 01-04-PLAN.md -- Data configuration UI: year selection, config panel, dataset summary, integration
+- [x] 01-04-PLAN.md -- Data configuration UI: year selection, config panel, dataset summary, integration (18min)
 
 ### Phase 2: Exploratory Data Analysis
 **Goal**: Enable interactive EDA with domain-specific visualizations for health survey data
@@ -137,7 +137,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Infrastructure | 0/4 | Planned | - |
+| 1. Foundation & Infrastructure | 4/4 | ✓ Complete | 2026-02-12 |
 | 2. Exploratory Data Analysis | 0/? | Not started | - |
 | 3. Preprocessing Pipeline | 0/? | Not started | - |
 | 4. Basic Training Pipeline | 0/? | Not started | - |
@@ -147,4 +147,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 ---
 *Roadmap created: 2026-02-11*
-*Last updated: 2026-02-11 after Phase 1 planning (4 plans in 3 waves)*
+*Last updated: 2026-02-12 after Phase 1 execution complete (4/4 plans, verified)*

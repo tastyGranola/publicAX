@@ -5,7 +5,7 @@
 See: .planning/PROJECT.md (updated 2025-02-11)
 
 **Core value:** Researchers can go from raw health survey data to a fully tracked, reproducible ML experiment (EDA → preprocessing → training → feature analysis) in a single session, with every parameter and result stored in MLflow
-**Current focus:** Phase 1 - Foundation & Infrastructure
+**Current focus:** Phase 2 - Exploratory Data Analysis
 
 ## Current Position
 
