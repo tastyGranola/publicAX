@@ -50,10 +50,12 @@ Plans:
   3. User can select any column and see the appropriate plot type (categorical: grouped/stacked bars; continuous: box/violin/histogram) rendered automatically
   4. User can view correlation heatmap with threshold filtering to identify multicollinear features
   5. User can select feature groups by column prefix (dia_*, cob_*, ara_*) and see group-level analysis
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: [Plan during planning phase]
+- [ ] 02-01-PLAN.md -- Backend EDA service: VisualizationService, EDA API endpoints, request/response models
+- [ ] 02-02-PLAN.md -- Frontend EDA page: tabbed layout, hooks, Missing Data tab, Distributions tab
+- [ ] 02-03-PLAN.md -- Frontend Correlations tab, Feature Groups tab, end-to-end verification
 
 ### Phase 3: Preprocessing Pipeline
 **Goal**: Provide configurable preprocessing with reproducibility tracking
@@ -138,7 +140,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Infrastructure | 4/4 | ✓ Complete | 2026-02-12 |
-| 2. Exploratory Data Analysis | 0/? | Not started | - |
+| 2. Exploratory Data Analysis | 0/3 | Planning complete | - |
 | 3. Preprocessing Pipeline | 0/? | Not started | - |
 | 4. Basic Training Pipeline | 0/? | Not started | - |
 | 5. Hyperparameter Optimization | 0/? | Not started | - |
@@ -147,4 +149,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 ---
 *Roadmap created: 2026-02-11*
-*Last updated: 2026-02-12 after Phase 1 execution complete (4/4 plans, verified)*
+*Last updated: 2026-02-12 after Phase 2 planning complete (3 plans created)*
