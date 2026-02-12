@@ -60,3 +60,50 @@ class ErrorResponse(BaseModel):
 
     detail: str = Field(..., description="Error message")
     error_type: str = Field(..., description="Error type classification")
+
+
+class ColumnStats(BaseModel):
+    """Statistics for a single column"""
+    name: str
+    dtype: str
+    column_type: str  # 'categorical' or 'continuous'
+    null_count: int
+    null_pct: float
+    unique_count: int
+    # Categorical fields
+    top_values: Optional[Dict[str, int]] = None  # top 10 value counts
+    # Continuous fields
+    mean: Optional[float] = None
+    std: Optional[float] = None
+    min_val: Optional[float] = None
+    max_val: Optional[float] = None
+    q25: Optional[float] = None
+    q50: Optional[float] = None
+    q75: Optional[float] = None
+
+
+class ColumnStatsResponse(BaseModel):
+    """Response with stats for multiple columns"""
+    dataset_id: str
+    columns: List[ColumnStats]
+    total_rows: int
+
+
+class DistributionData(BaseModel):
+    """Distribution data for a single column"""
+    column: str
+    column_type: str  # 'categorical' or 'continuous'
+    # For categorical: list of {value, count} or {value, count, target_class}
+    values: List[Dict[str, Any]]
+    # For continuous: list of {bin_start, bin_end, count} or with target split
+    bins: Optional[List[Dict[str, Any]]] = None
+
+
+class FeatureGroupSummary(BaseModel):
+    """Summary stats for a feature group"""
+    prefix: str
+    column_count: int
+    categorical_count: int
+    continuous_count: int
+    avg_null_pct: float
+    columns: List[ColumnStats]

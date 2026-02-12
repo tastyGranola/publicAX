@@ -20,4 +20,4 @@ class Settings(BaseSettings):
     # Data preview limits
     MAX_ROWS_PREVIEW: int = 100
 
-    model_config = SettingsConfigDict(env_file=".env")
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")

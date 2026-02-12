@@ -63,3 +63,48 @@ class DataConfigRequest(BaseModel):
         default=42,
         description="Random seed for reproducibility"
     )
+    exclude_columns: Optional[List[str]] = Field(
+        default=None,
+        description="Individual columns to exclude from selected feature groups"
+    )
+    include_columns: Optional[List[str]] = Field(
+        default=None,
+        description="Columns to force-include even if they exceed the null threshold"
+    )
+
+
+class MissingDataRequest(BaseModel):
+    """Request for missing data visualization"""
+    dataset_id: str
+    n_columns: int = Field(default=50, ge=5, le=50, description="Number of top-null columns to show (max 50)")
+    chart_type: Literal["matrix", "bar"] = Field(default="matrix", description="missingno chart type")
+
+
+class ColumnStatsRequest(BaseModel):
+    """Request for column statistics"""
+    dataset_id: str
+    feature_group: Optional[str] = Field(default=None, description="Column prefix to filter by (e.g., 'dia_')")
+
+
+class DistributionRequest(BaseModel):
+    """Request for single column distribution data"""
+    dataset_id: str
+    column: str
+    split_by_target: bool = Field(default=False, description="Split distribution by target class")
+
+
+class CorrelationRequest(BaseModel):
+    """Request for correlation heatmap"""
+    dataset_id: str
+    feature_group: Optional[str] = Field(default=None, description="Column prefix to scope correlation")
+    method: Literal["pearson", "spearman", "kendall"] = Field(default="pearson")
+    threshold: float = Field(default=0.0, ge=0.0, le=1.0, description="Hide correlations below |r| threshold")
+    target_column: Optional[str] = Field(default=None, description="Include target in correlation")
+
+
+class BoxViolinRequest(BaseModel):
+    """Request for box/violin plot image"""
+    dataset_id: str
+    column: str
+    plot_type: Literal["box", "violin"] = Field(default="box")
+    target_column: Optional[str] = Field(default=None, description="Group by target class")
