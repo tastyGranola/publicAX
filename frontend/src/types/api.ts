@@ -7,6 +7,8 @@ export interface DataConfigRequest {
   target_column?: string;
   null_threshold?: number;
   feature_groups?: string[];
+  exclude_columns?: string[];
+  include_columns?: string[];
   split_type?: 'temporal' | 'random';
   split_ratio?: number;
   temporal_train_years?: number[];
@@ -49,6 +51,19 @@ export interface SplitInfo {
   test_rows: number;
 }
 
+export interface FeatureGroupItem {
+  depth1: string;
+  depth2: string;
+  count: number;
+  columns: string[];
+}
+
+export interface CodebookResponse {
+  labels: Record<string, string>;
+  categories: Record<string, { depth1: string; depth2: string }>;
+  feature_groups: FeatureGroupItem[];
+}
+
 export interface DataSummaryResponse {
   dataset_id: string;
   rows: number;
@@ -64,4 +79,77 @@ export interface DataSummaryResponse {
   split_info?: SplitInfo;
   experiment_id?: string;
   config_run_id?: string;
+}
+
+// EDA Request types
+export interface MissingDataRequest {
+  dataset_id: string;
+  n_columns: number;
+  chart_type: 'matrix' | 'bar';
+}
+
+export interface ColumnStatsRequest {
+  dataset_id: string;
+  feature_group?: string;
+}
+
+export interface DistributionRequest {
+  dataset_id: string;
+  column: string;
+  split_by_target?: boolean;
+}
+
+export interface CorrelationRequest {
+  dataset_id: string;
+  feature_group?: string;
+  method: 'pearson' | 'spearman' | 'kendall';
+  threshold: number;
+  target_column?: string;
+}
+
+export interface BoxViolinRequest {
+  dataset_id: string;
+  column: string;
+  plot_type: 'box' | 'violin';
+  target_column?: string;
+}
+
+// EDA Response types
+export interface ColumnStats {
+  name: string;
+  dtype: string;
+  column_type: 'categorical' | 'continuous';
+  null_count: number;
+  null_pct: number;
+  unique_count: number;
+  top_values?: Record<string, number>;
+  mean?: number;
+  std?: number;
+  min_val?: number;
+  max_val?: number;
+  q25?: number;
+  q50?: number;
+  q75?: number;
+}
+
+export interface ColumnStatsResponse {
+  dataset_id: string;
+  columns: ColumnStats[];
+  total_rows: number;
+}
+
+export interface DistributionData {
+  column: string;
+  column_type: 'categorical' | 'continuous';
+  values: Array<Record<string, any>>;
+  bins?: Array<Record<string, any>>;
+}
+
+export interface FeatureGroupSummary {
+  prefix: string;
+  column_count: number;
+  categorical_count: number;
+  continuous_count: number;
+  avg_null_pct: number;
+  columns: ColumnStats[];
 }
