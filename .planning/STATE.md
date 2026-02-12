@@ -9,29 +9,30 @@ See: .planning/PROJECT.md (updated 2025-02-11)
 
 ## Current Position
 
-Phase: 1 of 7 (Foundation & Infrastructure)
-Plan: 4 of 4 in phase (01-01, 01-02, 01-03, 01-04 complete)
-Status: Phase 1 complete - ready for Phase 2
-Last activity: 2026-02-12 — Completed 01-04-PLAN.md (Data Pipeline Dashboard)
+Phase: 2 of 7 (Exploratory Data Analysis)
+Plan: 1 of 5 in phase (02-01 complete)
+Status: Phase 2 started - backend EDA service complete
+Last activity: 2026-02-12 — Completed 02-01-PLAN.md (Backend EDA Service)
 
-Progress: [████░░░░░░] 4 of 24 plans complete (17%)
+Progress: [█████░░░░░] 5 of 24 plans complete (21%)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
+- Total plans completed: 5
 - Average duration: 9 min
-- Total execution time: 0.62 hours
+- Total execution time: 0.72 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation-infrastructure | 4/4 | 37 min | 9 min |
+| 02-exploratory-data-analysis | 1/5 | 6 min | 6 min |
 
 **Recent Trend:**
-- Last 5 plans: 10min (01-01), 3min (01-02), 5min (01-03), 18min (01-04)
-- Trend: Phase 1 complete, averaging 9 minutes per plan
+- Last 5 plans: 3min (01-02), 5min (01-03), 18min (01-04), 6min (02-01)
+- Trend: Phase 2 started, 6min for backend EDA service
 
 *Updated after each plan completion*
 
@@ -59,6 +60,12 @@ Recent decisions affecting current work:
 - **01-04**: DataPipelineContext for state persistence across navigation between pages
 - **01-04**: Temporal split as default (train: 2017-2019, test: 2020+2023) for time-series integrity
 - **01-04**: Split ratio validation (10-50%) to prevent invalid train/test configurations
+- **02-01**: matplotlib Agg backend for headless rendering, plt.close() after every render to prevent memory leaks
+- **02-01**: Kendall correlation rejected on datasets >10K rows (computational cost mitigation)
+- **02-01**: Column type detection threshold: <20 unique values = categorical
+- **02-01**: No-cache headers on all image endpoints to prevent stale PNG display
+- **02-01**: DataService.get_state() method added to expose dataset configuration state
+- **02-01**: Settings extra='ignore' to allow unused environment variables
 
 ### Pending Todos
 
@@ -74,9 +81,9 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-02-12
-Stopped at: Completed 01-04-PLAN.md (Data Pipeline Dashboard) — Phase 1 complete
+Stopped at: Completed 02-01-PLAN.md (Backend EDA Service) — Phase 2 started
 Resume file: None
 
 ---
 *State initialized: 2026-02-11*
-*Last updated: 2026-02-12 after completing plan 01-04 (Phase 1 complete)*
+*Last updated: 2026-02-12 after completing plan 02-01 (Backend EDA Service)*
