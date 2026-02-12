@@ -1,20 +1,84 @@
+import { useState } from 'react';
+import { useDataPipelineContext } from '../contexts/DataPipelineContext';
+import MissingDataTab from '../components/eda/MissingDataTab';
+import DistributionsTab from '../components/eda/DistributionsTab';
+
+const tabs = ['Missing Data', 'Distributions', 'Correlations', 'Feature Groups'];
+
 const EdaPage = () => {
+  const { datasetId, isConfigured, configData } = useDataPipelineContext();
+  const [activeTab, setActiveTab] = useState(0);
+
+  if (!datasetId || !isConfigured) {
+    return (
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900">Exploratory Data Analysis</h1>
+          <p className="text-slate-500 mt-2">Visualize and understand your data</p>
+        </div>
+
+        <div className="bg-amber-50 border border-amber-200 rounded-lg p-6">
+          <h2 className="text-lg font-semibold text-amber-900 mb-2">No Dataset Configured</h2>
+          <p className="text-amber-800">
+            Please load and configure a dataset in the <strong>Data Pipeline</strong> page first.
+          </p>
+          <p className="text-amber-700 text-sm mt-2">
+            You need to complete all three steps: Load Dataset → Configure → View Summary
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const targetColumn = configData?.target_column || 'dia_04z1';
+
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold text-slate-900">Exploratory Data Analysis</h1>
-        <p className="text-slate-500 mt-2">Visualize and understand your data</p>
+        <p className="text-slate-500 mt-2">
+          Dataset: <span className="font-medium text-slate-700">{configData?.columns_after || 0}</span> features,
+          <span className="font-medium text-slate-700 ml-1">{configData?.rows?.toLocaleString() || 0}</span> rows
+        </p>
       </div>
 
-      <div className="bg-white rounded-lg shadow-sm p-6">
-        <h2 className="text-xl font-semibold text-slate-800 mb-4">EDA Dashboard</h2>
-        <p className="text-slate-600">
-          This page will provide interactive visualizations including target distribution,
-          feature correlations, missing value analysis, and year-wise trends.
-        </p>
-        <p className="text-slate-500 text-sm mt-4">
-          Coming in Phase 2.
-        </p>
+      {/* Tab bar */}
+      <div className="border-b border-slate-200">
+        <nav className="flex space-x-8" aria-label="EDA tabs">
+          {tabs.map((tab, i) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(i)}
+              className={`
+                py-3 px-1 border-b-2 font-medium text-sm transition-colors
+                ${activeTab === i
+                  ? 'border-blue-500 text-blue-600'
+                  : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
+                }
+              `}
+            >
+              {tab}
+            </button>
+          ))}
+        </nav>
+      </div>
+
+      {/* Tab panels - only render active */}
+      <div>
+        {activeTab === 0 && <MissingDataTab datasetId={datasetId} />}
+        {activeTab === 1 && <DistributionsTab datasetId={datasetId} targetColumn={targetColumn} />}
+        {activeTab === 2 && (
+          <div className="bg-white rounded-lg shadow-sm p-6 text-slate-500">
+            <h2 className="text-xl font-semibold text-slate-800 mb-2">Correlations</h2>
+            <p>Correlation heatmaps and target correlation analysis - coming in next plan (02-03)</p>
+          </div>
+        )}
+        {activeTab === 3 && (
+          <div className="bg-white rounded-lg shadow-sm p-6 text-slate-500">
+            <h2 className="text-xl font-semibold text-slate-800 mb-2">Feature Groups</h2>
+            <p>Feature group summary and analysis - coming in next plan (02-03)</p>
+          </div>
+        )}
       </div>
     </div>
   );
