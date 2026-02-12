@@ -62,7 +62,7 @@ Recent decisions affecting current work:
 
 ### Pending Todos
 
-1. **Fix Feature Groups to show subsetted features with Korean labels** (ui) — only show features that survived filtering, use '변수 설명' instead of depth-2 tags
+(none)
 
 ### Blockers/Concerns
 
