@@ -9,3 +9,7 @@ numpy==1.26.4
 scikit-learn==1.5.2
 mlflow==2.18.0
 python-dotenv==1.0.1
+openpyxl==3.1.5
+missingno==0.5.2
+seaborn>=0.13.2
+matplotlib>=3.8.0
