@@ -64,6 +64,7 @@ Recent decisions affecting current work:
 
 1. **Feature group distribution plots with pagination** (ui) — click feature group to see distribution plots for each feature, 20 per page with pagination
 2. **Missingno null visualization with yearly breakdown** (ui) — replace simple null bars with missingno matrix/bar/heatmap plots, add Overall vs per-year toggle
+3. **Fix Feature Groups to show subsetted features with Korean labels** (ui) — only show features that survived filtering, use '변수 설명' instead of depth-2 tags
 
 ### Blockers/Concerns
 
