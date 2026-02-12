@@ -74,7 +74,7 @@ Recent decisions affecting current work:
 
 ### Pending Todos
 
-(none)
+1. **Enhance Missing Data tab with nullity heatmap, group filtering, and more columns** (ui) — Add `msno.heatmap()` view, feature group/column scoping, increase column limits for bar/heatmap
 
 ### Blockers/Concerns
 
