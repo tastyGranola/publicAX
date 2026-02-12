@@ -60,6 +60,7 @@ Recent decisions affecting current work:
 
 1. **Show target distribution per train/test split** (ui) — after split config, show train vs test target distributions separately
 2. **Map variable names to Korean labels from codebook** (ui) — use `data/location_codebook_v2.11.xlsx` to display `변수설명` instead of raw var names, and replace prefix groups with `자료유형1(1depth)`/`자료유형2(2depth)` categories
+3. **Feature group distribution plots with pagination** (ui) — click feature group to see distribution plots for each feature, 20 per page with pagination
 
 ### Blockers/Concerns
 
