@@ -1,13 +1,24 @@
 import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useDataPipelineContext } from '../contexts/DataPipelineContext';
+import { getColumnPrefixes } from '../api/endpoints';
 import MissingDataTab from '../components/eda/MissingDataTab';
 import DistributionsTab from '../components/eda/DistributionsTab';
+import CorrelationsTab from '../components/eda/CorrelationsTab';
+import FeatureGroupsTab from '../components/eda/FeatureGroupsTab';
 
 const tabs = ['Missing Data', 'Distributions', 'Correlations', 'Feature Groups'];
 
 const EdaPage = () => {
   const { datasetId, isConfigured, configData } = useDataPipelineContext();
   const [activeTab, setActiveTab] = useState(0);
+
+  // Fetch feature groups (column prefixes)
+  const { data: featureGroups } = useQuery({
+    queryKey: ['prefixes', datasetId],
+    queryFn: () => getColumnPrefixes(datasetId!),
+    enabled: !!datasetId,
+  });
 
   if (!datasetId || !isConfigured) {
     return (
@@ -68,16 +79,18 @@ const EdaPage = () => {
         {activeTab === 0 && <MissingDataTab datasetId={datasetId} />}
         {activeTab === 1 && <DistributionsTab datasetId={datasetId} targetColumn={targetColumn} />}
         {activeTab === 2 && (
-          <div className="bg-white rounded-lg shadow-sm p-6 text-slate-500">
-            <h2 className="text-xl font-semibold text-slate-800 mb-2">Correlations</h2>
-            <p>Correlation heatmaps and target correlation analysis - coming in next plan (02-03)</p>
-          </div>
+          <CorrelationsTab
+            datasetId={datasetId}
+            targetColumn={targetColumn}
+            featureGroups={featureGroups || {}}
+          />
         )}
         {activeTab === 3 && (
-          <div className="bg-white rounded-lg shadow-sm p-6 text-slate-500">
-            <h2 className="text-xl font-semibold text-slate-800 mb-2">Feature Groups</h2>
-            <p>Feature group summary and analysis - coming in next plan (02-03)</p>
-          </div>
+          <FeatureGroupsTab
+            datasetId={datasetId}
+            targetColumn={targetColumn}
+            featureGroups={featureGroups || {}}
+          />
         )}
       </div>
     </div>
