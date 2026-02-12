@@ -19,7 +19,6 @@ const DataPage = () => {
     isSummaryLoading,
     summaryError,
     prefixes,
-    refetchSummary,
   } = useDataPipeline();
 
   const handleLoadDataset = (years: number[]) => {
@@ -29,11 +28,6 @@ const DataPage = () => {
   const handleConfigure = (config: any) => {
     configureDataset(config);
   };
-
-  // Refetch summary after configuration completes
-  if (isConfigured && !isSummaryLoading && !summary) {
-    refetchSummary();
-  }
 
   return (
     <div className="space-y-6">
@@ -118,7 +112,7 @@ const DataPage = () => {
       <YearSelector
         onLoad={handleLoadDataset}
         isLoading={isLoading}
-        loadData={loadData}
+        loadData={loadData ?? undefined}
         error={loadError}
       />
 
@@ -129,7 +123,7 @@ const DataPage = () => {
           prefixes={prefixes}
           onConfigure={handleConfigure}
           isConfiguring={isConfiguring}
-          configData={configData}
+          configData={configData ?? undefined}
           error={configError}
         />
       )}

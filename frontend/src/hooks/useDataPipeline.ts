@@ -1,50 +1,22 @@
-import { useState } from 'react';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   loadDataset,
   configureDataset,
   getDatasetSummary,
   getColumnPrefixes,
 } from '../api/endpoints';
-import type {
-  DataLoadRequest,
-  DataConfigRequest,
-  DataLoadResponse,
-  DataConfigResponse,
-} from '../types/api';
+import type { DataLoadRequest, DataConfigRequest } from '../types/api';
+import { useDataPipelineContext } from '../contexts/DataPipelineContext';
 
 /**
- * Hook for loading a dataset
+ * Hook for fetching dataset summary (only after configuration)
  */
-export const useLoadDataset = (onSuccess?: (data: DataLoadResponse) => void) => {
-  return useMutation({
-    mutationFn: (request: DataLoadRequest) => loadDataset(request),
-    onSuccess,
-  });
-};
-
-/**
- * Hook for configuring a dataset
- */
-export const useConfigureDataset = (
-  datasetId: string,
-  onSuccess?: (data: DataConfigResponse) => void
-) => {
-  return useMutation({
-    mutationFn: (config: DataConfigRequest) => configureDataset(datasetId, config),
-    onSuccess,
-  });
-};
-
-/**
- * Hook for fetching dataset summary
- */
-export const useDatasetSummary = (datasetId: string | null) => {
+export const useDatasetSummary = (datasetId: string | null, isConfigured: boolean) => {
   return useQuery({
     queryKey: ['dataset-summary', datasetId],
     queryFn: () => getDatasetSummary(datasetId!),
-    enabled: !!datasetId,
-    staleTime: Infinity, // Dataset doesn't change unless re-configured
+    enabled: !!datasetId && isConfigured,
+    staleTime: Infinity,
   });
 };
 
@@ -61,25 +33,43 @@ export const useColumnPrefixes = (datasetId: string | null) => {
 };
 
 /**
- * Combined hook providing all data pipeline functionality
+ * Combined hook providing all data pipeline functionality.
+ * State is stored in DataPipelineContext so it survives page navigation.
  */
 export const useDataPipeline = () => {
-  const [datasetId, setDatasetId] = useState<string | null>(null);
-  const [isConfigured, setIsConfigured] = useState(false);
+  const {
+    datasetId,
+    setDatasetId,
+    isConfigured,
+    setIsConfigured,
+    loadData,
+    setLoadData,
+    configData,
+    setConfigData,
+  } = useDataPipelineContext();
 
-  const loadMutation = useLoadDataset((data) => {
-    setDatasetId(data.dataset_id);
-    setIsConfigured(false);
+  const queryClient = useQueryClient();
+
+  const loadMutation = useMutation({
+    mutationFn: (request: DataLoadRequest) => loadDataset(request),
+    onSuccess: (data) => {
+      setDatasetId(data.dataset_id);
+      setLoadData(data);
+      setIsConfigured(false);
+      setConfigData(null);
+    },
   });
 
-  const configureMutation = useConfigureDataset(
-    datasetId!,
-    () => {
+  const configureMutation = useMutation({
+    mutationFn: (config: DataConfigRequest) => configureDataset(datasetId!, config),
+    onSuccess: (data) => {
       setIsConfigured(true);
-    }
-  );
+      setConfigData(data);
+      queryClient.invalidateQueries({ queryKey: ['dataset-summary', datasetId] });
+    },
+  });
 
-  const summaryQuery = useDatasetSummary(datasetId);
+  const summaryQuery = useDatasetSummary(datasetId, isConfigured);
   const prefixesQuery = useColumnPrefixes(datasetId);
 
   return {
@@ -91,19 +81,18 @@ export const useDataPipeline = () => {
     loadDataset: loadMutation.mutate,
     isLoading: loadMutation.isPending,
     loadError: loadMutation.error,
-    loadData: loadMutation.data,
+    loadData,
 
     // Configure mutation
     configureDataset: configureMutation.mutate,
     isConfiguring: configureMutation.isPending,
     configError: configureMutation.error,
-    configData: configureMutation.data,
+    configData,
 
     // Summary query
     summary: summaryQuery.data,
     isSummaryLoading: summaryQuery.isLoading,
     summaryError: summaryQuery.error,
-    refetchSummary: summaryQuery.refetch,
 
     // Prefixes query
     prefixes: prefixesQuery.data,

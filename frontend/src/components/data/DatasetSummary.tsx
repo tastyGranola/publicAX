@@ -28,7 +28,9 @@ const DatasetSummary = ({ summary, isLoading }: DatasetSummaryProps) => {
   );
 
   // Process null summary - top 10 highest null columns
+  // Backend returns proportions (0-1), convert to percentages (0-100)
   const nullEntries = Object.entries(summary.null_summary)
+    .map(([col, prop]) => [col, prop * 100] as [string, number])
     .sort((a, b) => b[1] - a[1])
     .slice(0, 10);
 
