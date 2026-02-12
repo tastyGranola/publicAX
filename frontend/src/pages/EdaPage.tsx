@@ -76,7 +76,7 @@ const EdaPage = () => {
 
       {/* Tab panels - only render active */}
       <div>
-        {activeTab === 0 && <MissingDataTab datasetId={datasetId} />}
+        {activeTab === 0 && <MissingDataTab datasetId={datasetId} featureGroups={featureGroups || {}} />}
         {activeTab === 1 && <DistributionsTab datasetId={datasetId} targetColumn={targetColumn} />}
         {activeTab === 2 && (
           <CorrelationsTab

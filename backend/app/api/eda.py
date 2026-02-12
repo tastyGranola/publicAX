@@ -27,27 +27,57 @@ router = APIRouter()
 @router.post("/missing-data")
 async def generate_missing_data_chart(request: MissingDataRequest):
     """
-    Generate missingno visualization (matrix or bar chart).
+    Generate missingno visualization (matrix, bar chart, or nullity heatmap).
 
+    Supports optional feature group or column-level filtering.
     Returns PNG image showing missing data patterns.
     """
     try:
         # Get dataset
         df = data_service.get_dataset(request.dataset_id)
 
+        # Apply column filtering
+        if request.columns:
+            # Use explicitly specified columns
+            valid_cols = [c for c in request.columns if c in df.columns]
+            if not valid_cols:
+                raise ValueError("None of the specified columns found in dataset")
+            df = df[valid_cols]
+        elif request.feature_group:
+            # Filter by prefix
+            cols = [c for c in df.columns if c.startswith(request.feature_group)]
+            if not cols:
+                raise ValueError(f"No columns found with prefix '{request.feature_group}'")
+            df = df[cols]
+
+        # Cap n_columns per chart type
+        n_columns = request.n_columns
+        if request.chart_type == "heatmap":
+            n_columns = min(n_columns, 30)
+        elif request.chart_type == "matrix":
+            n_columns = min(n_columns, 50)
+        else:  # bar
+            n_columns = min(n_columns, 100)
+
         # Generate appropriate chart type
         if request.chart_type == "matrix":
             buf = await run_in_threadpool(
                 viz_service.generate_missing_matrix,
                 df,
-                request.n_columns,
+                n_columns,
                 True  # sort_by_year
+            )
+        elif request.chart_type == "heatmap":
+            buf = await run_in_threadpool(
+                viz_service.generate_missing_heatmap,
+                df,
+                n_columns
             )
         else:  # bar
             buf = await run_in_threadpool(
                 viz_service.generate_missing_bar,
                 df,
-                request.n_columns
+                n_columns
             )
 
         return StreamingResponse(

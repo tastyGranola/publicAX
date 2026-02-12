@@ -11,10 +11,20 @@ import {
 
 // Hook for missing data image (returns blob URL)
 // NOTE: Blob URLs created by select transformer must be revoked in component useEffect cleanup to prevent memory leaks
-export const useMissingData = (datasetId: string | null, nColumns: number, chartType: 'matrix' | 'bar') => {
+export const useMissingData = (
+  datasetId: string | null,
+  nColumns: number,
+  chartType: 'matrix' | 'bar' | 'heatmap',
+  featureGroup?: string
+) => {
   return useQuery({
-    queryKey: ['eda', 'missing-data', datasetId, nColumns, chartType],
-    queryFn: () => fetchMissingData({ dataset_id: datasetId!, n_columns: nColumns, chart_type: chartType }),
+    queryKey: ['eda', 'missing-data', datasetId, nColumns, chartType, featureGroup],
+    queryFn: () => fetchMissingData({
+      dataset_id: datasetId!,
+      n_columns: nColumns,
+      chart_type: chartType,
+      feature_group: featureGroup,
+    }),
     enabled: !!datasetId,
     staleTime: 5 * 60 * 1000,
     select: (blob) => URL.createObjectURL(blob),

@@ -85,7 +85,9 @@ export interface DataSummaryResponse {
 export interface MissingDataRequest {
   dataset_id: string;
   n_columns: number;
-  chart_type: 'matrix' | 'bar';
+  chart_type: 'matrix' | 'bar' | 'heatmap';
+  feature_group?: string;
+  columns?: string[];
 }
 
 export interface ColumnStatsRequest {

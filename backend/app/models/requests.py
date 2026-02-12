@@ -76,8 +76,10 @@ class DataConfigRequest(BaseModel):
 class MissingDataRequest(BaseModel):
     """Request for missing data visualization"""
     dataset_id: str
-    n_columns: int = Field(default=50, ge=5, le=50, description="Number of top-null columns to show (max 50)")
-    chart_type: Literal["matrix", "bar"] = Field(default="matrix", description="missingno chart type")
+    n_columns: int = Field(default=50, ge=5, le=100, description="Number of top-null columns to show")
+    chart_type: Literal["matrix", "bar", "heatmap"] = Field(default="matrix", description="missingno chart type")
+    feature_group: Optional[str] = Field(default=None, description="Column prefix to filter by (e.g., 'dia_')")
+    columns: Optional[List[str]] = Field(default=None, description="Specific columns to include")
 
 
 class ColumnStatsRequest(BaseModel):
