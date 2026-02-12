@@ -131,6 +131,13 @@ class DataService:
 
         return dataset_id
 
+    def get_null_rates(self, dataset_id: str) -> Dict[str, float]:
+        """Get null percentage for every column in the dataset."""
+        if dataset_id not in self._datasets:
+            raise ValueError(f"Dataset {dataset_id} not found")
+        df = self._datasets[dataset_id].df
+        return (df.isnull().sum() / len(df)).to_dict()
+
     def configure_dataset(
         self,
         dataset_id: str,
@@ -138,7 +145,9 @@ class DataService:
         null_threshold: float,
         feature_groups: Optional[List[str]] = None,
         split_type: str = "random",
-        split_config: Dict[str, Any] = None
+        split_config: Dict[str, Any] = None,
+        exclude_columns: Optional[List[str]] = None,
+        include_columns: Optional[List[str]] = None
     ) -> Dict[str, Any]:
         """
         Configure dataset: apply NULL threshold, feature group selection, and split config.
@@ -174,8 +183,11 @@ class DataService:
         null_proportions = df.isnull().sum() / len(df)
         cols_to_drop = null_proportions[null_proportions > null_threshold].index.tolist()
 
-        # Never drop target column or examin_year
-        cols_to_drop = [c for c in cols_to_drop if c not in [target_column, 'examin_year']]
+        # Never drop target column, examin_year, or user-pinned columns
+        protected = {target_column, 'examin_year'}
+        if include_columns:
+            protected.update(include_columns)
+        cols_to_drop = [c for c in cols_to_drop if c not in protected]
 
         if cols_to_drop:
             df = df.drop(columns=cols_to_drop)
@@ -184,15 +196,34 @@ class DataService:
 
         # Apply feature group selection if provided
         if feature_groups:
-            # Keep only columns that start with specified prefixes, plus target and examin_year
+            # Keep only columns matching selected groups, plus target and examin_year
             selected_cols = [target_column, 'examin_year']
+
+            # Import codebook for category-based resolution
+            from app.dependencies import codebook_service
+
             for col in df.columns:
                 if col in selected_cols:
                     continue
-                for prefix in feature_groups:
-                    if col.startswith(prefix):
-                        selected_cols.append(col)
-                        break
+
+                matched = False
+                if codebook_service.is_loaded:
+                    # Try codebook category matching (depth2 name)
+                    cat = codebook_service.get_category(col)
+                    if cat:
+                        _, depth2 = cat
+                        if depth2 in feature_groups:
+                            matched = True
+
+                if not matched:
+                    # Fallback: prefix-based matching
+                    for prefix in feature_groups:
+                        if col.startswith(prefix):
+                            matched = True
+                            break
+
+                if matched:
+                    selected_cols.append(col)
 
             # Columns dropped by feature group selection
             group_dropped = [c for c in df.columns if c not in selected_cols]
@@ -200,6 +231,14 @@ class DataService:
                 df = df[selected_cols]
                 dropped_columns.extend(group_dropped)
                 logger.info(f"Selected {len(selected_cols)} columns from feature groups {feature_groups}")
+
+        # Apply individual column exclusions
+        if exclude_columns:
+            cols_to_exclude = [c for c in exclude_columns if c in df.columns and c not in [target_column, 'examin_year']]
+            if cols_to_exclude:
+                df = df.drop(columns=cols_to_exclude)
+                dropped_columns.extend(cols_to_exclude)
+                logger.info(f"Excluded {len(cols_to_exclude)} individual columns: {cols_to_exclude}")
 
         columns_after = len(df.columns)
         feature_count = columns_after - 1  # Exclude target column (and examin_year is metadata)
@@ -361,6 +400,32 @@ class DataService:
             raise ValueError(f"Dataset {dataset_id} not found")
 
         return self._datasets[dataset_id].df
+
+    def get_state(self, dataset_id: str) -> Dict[str, Any]:
+        """
+        Get state dictionary for a dataset.
+
+        Args:
+            dataset_id: Dataset identifier
+
+        Returns:
+            Dictionary with state information (target_column, null_threshold, etc.)
+
+        Raises:
+            ValueError: If dataset_id not found
+        """
+        if dataset_id not in self._datasets:
+            raise ValueError(f"Dataset {dataset_id} not found")
+
+        state = self._datasets[dataset_id]
+        return {
+            'target_column': state.target_column,
+            'null_threshold': state.null_threshold,
+            'feature_groups': state.feature_groups,
+            'split_type': state.split_type,
+            'split_config': state.split_config,
+            'dataset_hash': state.dataset_hash
+        }
 
     def get_column_prefixes(self, dataset_id: str) -> Dict[str, int]:
         """

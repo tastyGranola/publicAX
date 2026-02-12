@@ -149,7 +149,10 @@ async def get_distribution_data(request: DistributionRequest):
         column_type = viz_service.detect_column_type(series)
 
         # Get target column if split requested
-        target_column = state.get('target_column') if request.split_by_target else None
+        target_column = state.get('target_column', '') if request.split_by_target else None
+        # Handle empty target column (dataset not yet configured)
+        if target_column == '':
+            target_column = None
 
         if column_type == 'categorical':
             # Categorical distribution

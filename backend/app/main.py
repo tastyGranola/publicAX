@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import logging
 
 from app.dependencies import settings, mlflow_service
-from app.api import data
+from app.api import data, eda
 
 # Configure logging
 logging.basicConfig(
@@ -35,6 +35,12 @@ app.include_router(
     data.router,
     prefix="/api/data",
     tags=["Data Pipeline"]
+)
+
+app.include_router(
+    eda.router,
+    prefix="/api/eda",
+    tags=["Exploratory Data Analysis"]
 )
 
 
