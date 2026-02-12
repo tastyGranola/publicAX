@@ -62,9 +62,9 @@ Recent decisions affecting current work:
 
 ### Pending Todos
 
-1. **Map variable names to Korean labels from codebook** (ui) — use `data/location_codebook_v2.11.xlsx` to display `변수설명` instead of raw var names, and replace prefix groups with `자료유형1(1depth)`/`자료유형2(2depth)` categories
-2. **Feature group distribution plots with pagination** (ui) — click feature group to see distribution plots for each feature, 20 per page with pagination
-3. **Missingno null visualization with yearly breakdown** (ui) — replace simple null bars with missingno matrix/bar/heatmap plots, add Overall vs per-year toggle
+1. **Feature group distribution plots with pagination** (ui) — click feature group to see distribution plots for each feature, 20 per page with pagination
+2. **Missingno null visualization with yearly breakdown** (ui) — replace simple null bars with missingno matrix/bar/heatmap plots, add Overall vs per-year toggle
+3. **Redesign feature group selector with multi-column layout and per-variable selection** (ui) — remove depth1 headings, use multi-column grid for depth2 groups, expand to show/select individual variables
 
 ### Blockers/Concerns
 
